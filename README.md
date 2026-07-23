@@ -1,4 +1,4 @@
-# NotionSkills
+# NotionCLISkills
 
 **Goal.** A design workshop for callable, Notion-native skills — project management,
 documentation, personal growth, business management, and more — built to use Notion
