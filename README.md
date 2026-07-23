@@ -1,21 +1,19 @@
-# NotionCLISkills
+# NotionSkills — Notion **MCP** skills & agents
 
-**Goal.** A design workshop for callable, Notion-native skills — project management,
-documentation, personal growth, business management, and more — built to use Notion
-to its fullest via a **CLI (not MCP)** wired for Claude Code. Skills are *designed and
-specced here, built elsewhere*: every finished design ends as a single paste-ready
-Claude Code prompt.
+Home for Claude skills and subagents that work with Notion through the **Notion MCP connector**
+(the hosted integration — `notion-search`, `notion-fetch`, `notion-create-pages`,
+`notion-update-page`, etc.). For the `ntn` **CLI** equivalent, see the companion repo
+[Notion-CLI-Skills](https://github.com/brandonmorley13/Notion-CLI-Skills).
 
-## How it works
-1. **Iron out the goal first** — interrogate the idea, surface flaws, sharpen the
-   design before any code.
-2. **Design here, build elsewhere** — this repo holds designs and specs, not
-   implementations.
-3. **End with a Claude Code prompt** — each finalized design produces one
-   self-contained, paste-ready prompt.
+## What goes here
+Any skill or agent whose Notion I/O runs through the MCP connector's tools (no local `ntn` binary,
+no token file — the connector handles auth).
 
-## What's inside
-- `Notion CLI Skills/` — the skill-design collection:
-  - `CLAUDE.md` — project guide and working rules for Claude Code.
-  - `README.md` — the collection's own overview.
-  - Skill designs and their ready-to-run prompts (added as finalized).
+## Layout
+- `skills/<name>/` — one folder per skill: `SKILL.md` + a `README.md` (what it does, trigger phrases,
+  which MCP tools it uses, files needed to reuse).
+- `agents/` — subagent definitions (`.md`) these skills invoke, one per file.
+
+## Conventions
+- Each skill folder is self-contained so it can be dropped into a project's `.claude/skills/`.
+- Name the MCP tools a skill relies on in its README (e.g. `notion-query-data-sources`).
